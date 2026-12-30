@@ -1,4 +1,4 @@
-const CACHE = "apps-educativas-v1";
+const CACHE = "apps-educativas-v2";
 const CORE = [
   "./",
   "./index.html",
