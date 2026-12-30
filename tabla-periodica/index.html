@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#ff8a00">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Tabla Periódica">
+<title>Tabla periódica</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" type="image/png" href="icon-180.png">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="top">
+    <div class="brand">
+      <p class="kicker" data-i18n="kicker">¡A explorar!</p>
+      <h1 data-i18n="title">Tabla periódica</h1>
+      <p class="lede" data-i18n="lede">Los 118 elementos, con una muestra visual, sus propiedades y el lugar que ocupan en el mundo.</p>
+    </div>
+    <div class="tools">
+      <a class="langbtn" href="../index.html" style="text-decoration:none;touch-action:manipulation">← Inicio</a>
+      <label class="search">
+        <span class="sr" data-i18n="searchLabel">Buscar</span>
+        <input id="q" type="search" data-i18n-placeholder="search" placeholder="Buscar nombre, símbolo o número" autocomplete="off">
+      </label>
+      <button id="lang" class="langbtn" type="button">English</button>
+      <div class="views" role="tablist" aria-label="Vista" data-i18n-aria="view">
+        <button id="view-table" class="on" type="button" role="tab" aria-selected="true" data-i18n="viewTable">Tabla</button>
+        <button id="view-gallery" type="button" role="tab" aria-selected="false" data-i18n="viewGallery">Muestras</button>
+        <button id="view-states" type="button" role="tab" aria-selected="false" data-i18n="viewStates">Estados</button>
+      </div>
+    </div>
+  </header>
+  <div id="filters" class="filters"></div>
+  <div class="tempbar">
+    <label for="temp" data-i18n="temp">Temperatura</label>
+    <input id="temp" type="range" min="-270" max="6000" value="25" step="5">
+    <output id="tempOut" for="temp" aria-live="polite">25 °C · 298 K</output>
+    <label class="check"><input id="byPhase" type="checkbox"> <span data-i18n="byPhase">Colorear por estado</span></label>
+    <div id="phase-legend" class="phase-legend" role="group"></div>
+    <button id="random" type="button" data-i18n="random">Al azar</button>
+    <span id="count" class="count" aria-live="polite"></span>
+  </div>
+  <p id="hoverline" class="hoverline" role="status" data-i18n="hover">Haz clic en un elemento para abrir su ficha. Las flechas recorren la selección.</p>
+  <div id="board">
+    <div class="table-scroll" id="scroller">
+      <div id="table" class="ptable"></div>
+      <div id="ftable" class="ptable ftable"></div>
+    </div>
+    <div id="gallery" class="gallery hidden"></div>
+    <section id="states" class="states hidden" aria-labelledby="states-title">
+      <h2 id="states-title" data-i18n="statesTitle">Estados de la materia</h2>
+      <p class="states-lede" data-i18n="statesLede">La materia es todo lo que tiene masa y ocupa un lugar. Puede estar sólida, líquida o gaseosa. Si se calienta o se enfría, pasa de un estado a otro. Ese camino puede volver al principio: por eso es un ciclo.</p>
+      <div class="state-cards">
+        <button class="state-card on" type="button" data-state="solid" aria-pressed="true">
+          <i class="blob solid"></i>
+          <span data-i18n="stateSolid">Sólido</span>
+        </button>
+        <button class="state-card" type="button" data-state="liquid" aria-pressed="false">
+          <i class="blob liquid"></i>
+          <span data-i18n="stateLiquid">Líquido</span>
+        </button>
+        <button class="state-card" type="button" data-state="gas" aria-pressed="false">
+          <i class="blob gas"></i>
+          <span data-i18n="stateGas">Gas</span>
+        </button>
+      </div>
+      <div class="particle-stage" aria-hidden="true">
+        <div class="particles" data-mode="solid"></div>
+        <div class="liquid-surface"></div>
+      </div>
+      <p id="state-blurb" class="state-blurb" data-i18n="stateSolidBlurb">Tiene forma propia. Sus partículas están muy juntas y casi no se mueven de su sitio. A 25 °C casi todos los metales son sólidos. El hielo es agua sólida.</p>
+      <div class="examples">
+        <p data-i18n="examplesLabel">En la tabla, a 25 °C</p>
+        <div id="state-examples"></div>
+      </div>
+      <h3 data-i18n="cycleTitle">Los cambios de estado</h3>
+      <p class="states-lede" data-i18n="cycleLede">Cada cambio tiene ida y vuelta. Calentar suele empujar hacia el gas. Enfriar suele devolver la materia hacia el sólido.</p>
+      <div class="cycle-map">
+        <button class="state-node on" type="button" data-state="solid" data-i18n="stateSolid">Sólido</button>
+        <div class="cycle-arrows">
+          <button type="button" data-change="melt" aria-pressed="false">
+            <span data-i18n="meltName">Fusión</span>
+            <small data-i18n="meltWay">Sólido → líquido</small>
+          </button>
+          <button type="button" data-change="freeze" aria-pressed="false">
+            <span data-i18n="freezeName">Solidificación</span>
+            <small data-i18n="freezeWay">Líquido → sólido</small>
+          </button>
+        </div>
+        <button class="state-node" type="button" data-state="liquid" data-i18n="stateLiquid">Líquido</button>
+        <div class="cycle-arrows">
+          <button type="button" data-change="evap" aria-pressed="false">
+            <span data-i18n="evapName">Evaporación</span>
+            <small data-i18n="evapWay">Líquido → gas</small>
+          </button>
+          <button type="button" data-change="cond" aria-pressed="false">
+            <span data-i18n="condName">Condensación</span>
+            <small data-i18n="condWay">Gas → líquido</small>
+          </button>
+        </div>
+        <button class="state-node" type="button" data-state="gas" data-i18n="stateGas">Gas</button>
+        <div class="cycle-skip">
+          <button type="button" data-change="sub" aria-pressed="false">
+            <span data-i18n="subName">Sublimación</span>
+            <small data-i18n="subWay">Sólido → gas</small>
+          </button>
+          <button type="button" data-change="dep" aria-pressed="false">
+            <span data-i18n="depName">Deposición</span>
+            <small data-i18n="depWay">Gas → sólido</small>
+          </button>
+        </div>
+      </div>
+      <p id="change-detail" class="change-detail">Elige un cambio del ciclo para ver qué pasa.</p>
+      <h3 data-i18n="waterTitle">El ciclo del agua</h3>
+      <p class="states-lede" data-i18n="waterLede">La misma agua recorre estos cambios una y otra vez. Por eso lo llamamos ciclo.</p>
+      <div class="water-cycle">
+        <button class="wstep on" type="button" data-step="1" aria-pressed="true">
+          <i class="wicon sun"></i>
+          <strong data-i18n="water1t">Sol y evaporación</strong>
+          <span data-i18n="water1d">El sol calienta el mar, los ríos y la nieve. Una parte del agua se evapora y sube como vapor invisible.</span>
+        </button>
+        <button class="wstep" type="button" data-step="2" aria-pressed="false">
+          <i class="wicon cloud"></i>
+          <strong data-i18n="water2t">Nubes</strong>
+          <span data-i18n="water2d">Arriba, el vapor se enfría y se condensa en gotitas minúsculas. Juntas forman una nube. Las plantas también sueltan vapor.</span>
+        </button>
+        <button class="wstep" type="button" data-step="3" aria-pressed="false">
+          <i class="wicon rain"></i>
+          <strong data-i18n="water3t">Lluvia o nieve</strong>
+          <span data-i18n="water3d">Las gotas crecen y caen. Si el aire está frío, caen como nieve o granizo: agua sólida.</span>
+        </button>
+        <button class="wstep" type="button" data-step="4" aria-pressed="false">
+          <i class="wicon ice"></i>
+          <strong data-i18n="water4t">Vuelta a empezar</strong>
+          <span data-i18n="water4d">El agua corre a ríos y al mar, o queda como hielo. El sol la calienta otra vez.</span>
+        </button>
+      </div>
+      <aside class="plasma">
+        <h3 data-i18n="plasmaTitle">Y el plasma</h3>
+        <p data-i18n="plasmaText">Hay un cuarto estado. En el plasma, el gas está tan caliente que sus partículas se parten y quedan con carga eléctrica. El Sol, los rayos y algunas lámparas son plasma. En esta tabla, el puntito de cada elemento marca solo sólido, líquido o gas.</p>
+      </aside>
+      <button id="see-table" type="button" data-i18n="seeOnTable">Ver los estados en la tabla</button>
+    </section>
+  </div>
+  <footer class="foot">
+    <div id="legend" class="legend"></div>
+    <p data-i18n="disclaimer">Los números entre corchetes son el número de masa del isótopo de vida más larga. Del elemento 104 al 118 no existe una muestra visible: las propiedades físicas son predicciones. El punto de cada casilla indica el estado a la temperatura elegida. Las fotografías pertenecen a sus autores y se muestran con la licencia original.</p>
+  </footer>
+  <dialog id="ficha"></dialog>
+  <script src="elements.js"></script>
+  <script src="en.js"></script>
+  <script src="app.js"></script>
+  <script>if ("serviceWorker" in navigator) navigator.serviceWorker.register("../sw.js").catch(() => {});</script>
+</body>
+</html>

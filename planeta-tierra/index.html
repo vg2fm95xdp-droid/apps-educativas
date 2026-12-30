@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#0c1730">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Planeta Tierra">
+  <title>Planeta Tierra</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="icon-180.png">
+  <link rel="icon" type="image/png" href="icon-180.png">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div id="stars" aria-hidden="true"></div>
+  <header class="top">
+    <div class="brand">
+      <h1 id="title">Planeta Tierra</h1>
+      <p id="subtitle">Animales y plantas del mundo</p>
+    </div>
+    <div style="display:flex;align-items:center;gap:8px">
+      <a href="../index.html" style="text-decoration:none;background:#16325c;color:#f4f8ff;border:2px solid #4dc3ff;border-radius:999px;padding:7px 14px;font-weight:800;font-size:14px;touch-action:manipulation">← Inicio</a>
+      <button type="button" class="lang" id="langBtn" aria-label="Cambiar el idioma a inglés">
+        <span data-l="en">EN</span>
+        <span class="bar" aria-hidden="true">|</span>
+        <span data-l="es" class="is-on">ES</span>
+      </button>
+    </div>
+  </header>
+  <nav class="chips" id="chips" aria-label="Continentes y océanos"></nav>
+  <main class="layout">
+    <section class="stage" id="stage">
+      <canvas id="map"></canvas>
+      <nav class="crumbs" id="crumbs" aria-label="Lugar"></nav>
+      <div class="hover-tip" id="hoverTip" hidden></div>
+      <p class="level" id="levelPill"></p>
+      <p class="float-hint" id="hint"></p>
+      <div class="zooms">
+        <button type="button" id="linesBtn" aria-pressed="false">Líneas</button>
+        <button type="button" id="layersBtn" aria-pressed="false">Capas</button>
+        <button type="button" id="spinBtn" aria-pressed="false">Pausar</button>
+        <div class="zoom-pair">
+          <button type="button" id="zoomOut" aria-label="Alejar">−</button>
+          <button type="button" id="zoomIn" aria-label="Acercar">+</button>
+        </div>
+        <button type="button" id="homeBtn" aria-label="Ver la Tierra"><span aria-hidden="true">🌍</span><span id="homeLab">Tierra</span></button>
+      </div>
+    </section>
+    <aside class="panel" id="panel">
+      <div id="layersBox" hidden>
+        <p class="eyebrow" id="layersEyebrow"></p>
+        <h2 id="layersTitle"></h2>
+        <p class="blurb" id="layersLead"></p>
+        <div id="layerList"></div>
+      </div>
+      <div class="lines" id="lines" hidden>
+        <div class="lines-head">
+          <p id="linesTitle"></p>
+          <button type="button" class="lines-close" id="linesClose" aria-label="Cerrar">×</button>
+        </div>
+        <p id="linesAxis"></p>
+        <p id="linesPoles"></p>
+        <p id="linesPar"></p>
+        <p id="linesTrop"></p>
+        <p id="linesPolar"></p>
+        <p id="linesHemi"></p>
+      </div>
+      <div class="place-card" id="placeCard">
+        <div class="banner" id="banner" aria-hidden="true"></div>
+        <div class="place-meta">
+          <p class="eyebrow" id="eyebrow"></p>
+          <button type="button" class="back-btn" id="backBtn" hidden></button>
+        </div>
+        <h2 id="placeName"></h2>
+        <p class="blurb" id="blurb"></p>
+      </div>
+      <div class="explorer" id="explorerBox">
+        <label class="find" id="findLabel" for="find">
+          <span id="findLab">Busca un lugar</span>
+        </label>
+        <div class="find-wrap">
+          <input id="find" type="search" autocomplete="off">
+          <button type="button" class="find-clear" id="clearFind" aria-label="Limpiar búsqueda" hidden>×</button>
+        </div>
+        <div class="picks-head" id="picksHead"></div>
+        <div class="picks" id="picks"></div>
+      </div>
+      <h3 id="animalHead"></h3>
+      <div class="cards" id="animals"></div>
+      <h3 id="plantHead"></h3>
+      <div class="cards" id="plants"></div>
+      <div class="sky" id="sky">
+        <p id="skyWhen"></p>
+        <p id="skySeason"></p>
+        <p id="skySun"></p>
+        <p id="skyMoon"></p>
+      </div>
+      <p class="credit" id="credit"></p>
+    </aside>
+  </main>
+  <p id="live" class="sr" aria-live="polite"></p>
+  <noscript><p class="noscript">Activa JavaScript para explorar la Tierra. / Turn on JavaScript to explore Earth.</p></noscript>
+  <script src="geo.js"></script>
+  <script src="names.js"></script>
+  <script src="life.js"></script>
+  <script src="life-places.js"></script>
+  <script src="life-countries.js"></script>
+  <script src="life-more.js"></script>
+  <script src="app.js"></script>
+  <script>if ("serviceWorker" in navigator) navigator.serviceWorker.register("../sw.js").catch(() => {});</script>
+</body>
+</html>

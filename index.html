@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#0c1730">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Ciencia">
+  <title>Apps Educativas</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="icons/hub-180.png">
+  <link rel="icon" type="image/png" href="icons/hub-180.png">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      min-height: 100%;
+      min-height: 100dvh;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Trebuchet MS", sans-serif;
+      color: #f4f8ff;
+      background:
+        radial-gradient(ellipse at 20% 10%, #1d3c74 0%, transparent 55%),
+        radial-gradient(ellipse at 85% 90%, #123956 0%, transparent 55%),
+        linear-gradient(180deg, #0b1428 0%, #060a14 100%);
+      -webkit-tap-highlight-color: transparent;
+    }
+    body {
+      display: flex;
+      flex-direction: column;
+      padding: max(20px, env(safe-area-inset-top)) max(20px, env(safe-area-inset-right)) max(24px, env(safe-area-inset-bottom)) max(20px, env(safe-area-inset-left));
+    }
+    header {
+      max-width: 1040px;
+      width: 100%;
+      margin: 0 auto 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    h1 {
+      margin: 0;
+      font-size: clamp(28px, 4vw, 44px);
+      letter-spacing: -0.03em;
+      color: #ffd23a;
+    }
+    .sub {
+      margin: 4px 0 0;
+      color: #cfe0ff;
+      font-size: 16px;
+      font-weight: 600;
+    }
+    .lang {
+      border: 3px solid #fff1b0;
+      background: #ffd23a;
+      color: #1a2744;
+      border-radius: 14px;
+      padding: 10px 18px;
+      font: inherit;
+      font-weight: 800;
+      font-size: 16px;
+      cursor: pointer;
+      touch-action: manipulation;
+    }
+    main {
+      max-width: 1040px;
+      width: 100%;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 20px;
+      flex: 1 0 auto;
+      align-content: center;
+    }
+    .app-card {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      text-decoration: none;
+      color: inherit;
+      background: #10284a;
+      border: 4px solid var(--accent, #ffd23a);
+      border-radius: 26px;
+      padding: 20px;
+      box-shadow: 0 10px 0 #071222;
+      transition: transform 0.15s ease;
+      touch-action: manipulation;
+    }
+    .app-card:active { transform: translateY(3px); }
+    .app-head {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+    .app-icon {
+      width: 84px;
+      height: 84px;
+      border-radius: 20px;
+      flex: none;
+      box-shadow: 0 6px 14px rgba(0, 0, 0, 0.35);
+    }
+    .app-card h2 {
+      margin: 0;
+      font-size: 24px;
+      line-height: 1.15;
+    }
+    .app-card p {
+      margin: 0;
+      color: #d6e6ff;
+      font-size: 15px;
+      line-height: 1.45;
+      font-weight: 600;
+    }
+    .open-pill {
+      margin-top: auto;
+      align-self: flex-start;
+      background: var(--accent, #ffd23a);
+      color: #15223d;
+      font-weight: 800;
+      padding: 9px 16px;
+      border-radius: 999px;
+      font-size: 15px;
+    }
+    footer {
+      max-width: 1040px;
+      width: 100%;
+      margin: 24px auto 0;
+      padding: 14px 18px;
+      border-radius: 18px;
+      background: rgba(16, 40, 74, 0.72);
+      border: 2px solid rgba(186, 214, 255, 0.25);
+      color: #cfe0ff;
+      font-size: 14px;
+      line-height: 1.5;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .badge {
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(25, 195, 125, 0.2);
+      border: 1px solid #19c37d;
+      color: #9ff7cf;
+      font-weight: 700;
+      font-size: 13px;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div>
+      <h1 id="tTitle">Apps Educativas</h1>
+      <p class="sub" id="tSub">Explora el espacio, la Tierra y los elementos desde iPad o navegador.</p>
+    </div>
+    <button type="button" class="lang" id="langBtn">English</button>
+  </header>
+
+  <main>
+    <a class="app-card" href="./sistema-solar/index.html" style="--accent:#ffd23a">
+      <div class="app-head">
+        <img class="app-icon" src="sistema-solar/icon-180.png" alt="Sistema Solar" width="84" height="84">
+        <h2 id="c1t">Sistema Solar</h2>
+      </div>
+      <p id="c1d">Planetas, lunas, cometas, 7 constelaciones en el cielo, visitantes interestelares y eventos del universo.</p>
+      <span class="open-pill" id="c1b">Abrir →</span>
+    </a>
+
+    <a class="app-card" href="./planeta-tierra/index.html" style="--accent:#4dc3ff">
+      <div class="app-head">
+        <img class="app-icon" src="planeta-tierra/icon-180.png" alt="Planeta Tierra" width="84" height="84">
+        <h2 id="c2t">Planeta Tierra</h2>
+      </div>
+      <p id="c2d">Globo interactivo con continentes, países, animales, plantas, capas terrestres y animación del Sol y la Luna.</p>
+      <span class="open-pill" id="c2b">Abrir →</span>
+    </a>
+
+    <a class="app-card" href="./tabla-periodica/index.html" style="--accent:#27d97b">
+      <div class="app-head">
+        <img class="app-icon" src="tabla-periodica/icon-180.png" alt="Tabla Periódica" width="84" height="84">
+        <h2 id="c3t">Tabla Periódica</h2>
+      </div>
+      <p id="c3d">Los 118 elementos químicos con muestras reales, modelo de Bohr, temperatura interactiva y estados de la materia.</p>
+      <span class="open-pill" id="c3b">Abrir →</span>
+    </a>
+  </main>
+
+  <footer>
+    <span id="tTip">En iPad (Safari): toca <b>Compartir</b> y luego <b>Añadir a pantalla de inicio</b> para usarla a pantalla completa y sin conexión.</span>
+    <span class="badge" id="offlineBadge">Lista para iPad</span>
+  </footer>
+
+  <script>
+    const TEXT = {
+      es: {
+        title: "Apps Educativas",
+        sub: "Explora el espacio, la Tierra y los elementos desde iPad o navegador.",
+        btn: "English",
+        c1t: "Sistema Solar",
+        c1d: "Planetas, lunas, cometas, 7 constelaciones en el cielo, visitantes interestelares y eventos del universo.",
+        c2t: "Planeta Tierra",
+        c2d: "Globo interactivo con continentes, países, animales, plantas, capas terrestres y animación del Sol y la Luna.",
+        c3t: "Tabla Periódica",
+        c3d: "Los 118 elementos químicos con muestras reales, modelo de Bohr, temperatura interactiva y estados de la materia.",
+        open: "Abrir →",
+        tip: "En iPad (Safari): toca <b>Compartir</b> y luego <b>Añadir a pantalla de inicio</b> para usarla a pantalla completa y sin conexión.",
+        ready: "Lista para iPad",
+        offline: "Sin conexión lista ✓"
+      },
+      en: {
+        title: "Educational Apps",
+        sub: "Explore space, Earth, and the elements on iPad or any browser.",
+        btn: "Español",
+        c1t: "Solar System",
+        c1d: "Planets, moons, comets, 7 sky constellations, interstellar visitors, and cosmic events.",
+        c2t: "Planet Earth",
+        c2d: "Interactive globe with continents, countries, animals, plants, Earth layers, and Sun & Moon animation.",
+        c3t: "Periodic Table",
+        c3d: "All 118 chemical elements with real sample photos, Bohr model, interactive temperature, and states of matter.",
+        open: "Open →",
+        tip: "On iPad (Safari): tap <b>Share</b> and then <b>Add to Home Screen</b> for full-screen offline use.",
+        ready: "iPad ready",
+        offline: "Offline ready ✓"
+      }
+    };
+    let lang = "es";
+    try { if (localStorage.getItem("hub-lang") === "en") lang = "en"; } catch (e) {}
+    let swReady = false;
+    function paint() {
+      const p = TEXT[lang];
+      document.documentElement.lang = lang;
+      document.title = p.title;
+      document.getElementById("tTitle").textContent = p.title;
+      document.getElementById("tSub").textContent = p.sub;
+      document.getElementById("langBtn").textContent = p.btn;
+      document.getElementById("c1t").textContent = p.c1t;
+      document.getElementById("c1d").textContent = p.c1d;
+      document.getElementById("c2t").textContent = p.c2t;
+      document.getElementById("c2d").textContent = p.c2d;
+      document.getElementById("c3t").textContent = p.c3t;
+      document.getElementById("c3d").textContent = p.c3d;
+      document.getElementById("c1b").textContent = p.open;
+      document.getElementById("c2b").textContent = p.open;
+      document.getElementById("c3b").textContent = p.open;
+      document.getElementById("tTip").innerHTML = p.tip;
+      document.getElementById("offlineBadge").textContent = swReady ? p.offline : p.ready;
+    }
+    document.getElementById("langBtn").addEventListener("click", () => {
+      lang = lang === "es" ? "en" : "es";
+      try { localStorage.setItem("hub-lang", lang); } catch (e) {}
+      paint();
+    });
+    paint();
+    if ("serviceWorker" in navigator) {
+      navigator.serviceWorker.register("./sw.js").then(() => {
+        swReady = true;
+        paint();
+      }).catch(() => {});
+    }
+  </script>
+</body>
+</html>

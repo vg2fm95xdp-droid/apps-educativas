@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#0c1730">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Sistema Solar">
+  <title>Sistema Solar</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="icon-180.png">
+  <link rel="icon" type="image/png" href="icon-180.png">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div id="stars" aria-hidden="true"></div>
+  <header class="top">
+    <div class="brand">
+      <h1>Sistema Solar</h1>
+      <p>Para niños de 5 a 10 años</p>
+    </div>
+    <div class="actions">
+      <a class="ctrl hub-link" href="../index.html" id="hubBtn">← Inicio</a>
+      <button type="button" class="ctrl" id="langBtn">English</button>
+      <button type="button" class="ctrl" id="pauseBtn" aria-pressed="false">Pausar</button>
+      <button type="button" class="ctrl" id="plutoBtn" aria-pressed="false">Ver Plutón</button>
+      <button type="button" class="ctrl" id="constBtn" aria-pressed="false">Constelaciones</button>
+      <button type="button" class="ctrl" id="visitBtn" aria-pressed="false">Visitantes</button>
+      <button type="button" class="ctrl" id="cosmosBtn" aria-pressed="false">Universo</button>
+    </div>
+  </header>
+  <main class="layout">
+    <nav class="menu" id="menu" aria-label="Planetas, constelaciones, visitantes, universo y eventos"></nav>
+    <div class="sky-pane">
+      <div class="stage" id="stage">
+        <div class="system" id="system"></div>
+        <div class="const-scene" id="constScene" aria-hidden="true">
+          <svg id="constSvg" class="const-svg" viewBox="0 0 100 100" role="img" aria-label=""></svg>
+        </div>
+        <div class="hole-scene" id="holeScene" aria-hidden="true">
+          <div class="disk back mover"></div>
+          <div class="disk front mover"></div>
+          <div class="hole-core"></div>
+          <div class="fall mover" style="--r:34%;--dur:13s;--delay:-1s"><i style="background:#ffd23a"></i></div>
+          <div class="fall mover" style="--r:28%;--dur:11s;--delay:-4s"><i style="background:#ef4d2f"></i></div>
+          <div class="fall mover" style="--r:23%;--dur:15s;--delay:-7s"><i style="background:#3b82f6"></i></div>
+          <div class="fall mover" style="--r:18%;--dur:12s;--delay:-3s"><i style="background:#e8b56a"></i></div>
+          <div class="fall mover" style="--r:14%;--dur:10s;--delay:-6s"><i style="background:#7ee0dc"></i></div>
+        </div>
+        <div class="cosmos-scene" id="cosmosScene" aria-hidden="true">
+          <div class="fx fx-supernova">
+            <div class="sn-ring mover"></div>
+            <div class="sn-ring echo mover"></div>
+            <div class="sn-spray mover">
+              <i style="--a:12deg;--c:#ffd23a"></i>
+              <i style="--a:70deg;--c:#ef4d2f"></i>
+              <i style="--a:130deg;--c:#fff6cf"></i>
+              <i style="--a:190deg;--c:#ffb703"></i>
+              <i style="--a:250deg;--c:#e8b56a"></i>
+              <i style="--a:310deg;--c:#ffd23a"></i>
+            </div>
+            <div class="sn-core"></div>
+          </div>
+          <div class="fx fx-kilonova">
+            <div class="kn-orbit"></div>
+            <div class="kn-pair mover"><i style="background:#9ecbff"></i><i style="background:#e8b56a"></i></div>
+            <div class="kn-flash mover"></div>
+          </div>
+          <div class="fx fx-grb">
+            <div class="grb-beam mover"></div>
+            <div class="grb-core"></div>
+          </div>
+          <div class="fx fx-cuasar">
+            <div class="q-jet up mover"></div>
+            <div class="q-jet down mover"></div>
+            <div class="q-disk mover"></div>
+            <div class="q-core"></div>
+          </div>
+          <div class="fx fx-galaxias">
+            <div class="gal a mover"></div>
+            <div class="gal b mover"></div>
+          </div>
+          <div class="fx fx-tde">
+            <div class="tde-hole"></div>
+            <div class="tde-star mover"></div>
+          </div>
+          <div class="fx fx-magnetar">
+            <div class="mag-field mover"></div>
+            <div class="mag-ball"></div>
+            <div class="mag-crack mover"></div>
+          </div>
+          <div class="fx fx-frb">
+            <div class="frb-ring mover"></div>
+            <div class="frb-ring echo mover"></div>
+            <div class="frb-core"></div>
+          </div>
+          <div class="fx fx-tormenta">
+            <div class="sun-blob"></div>
+            <div class="earth-blob"></div>
+            <i class="puff mover" style="--delay:0s"></i>
+            <i class="puff mover" style="--delay:-1.5s"></i>
+            <i class="puff mover" style="--delay:-3s"></i>
+          </div>
+          <div class="fx fx-impacto">
+            <div class="imp-planet"></div>
+            <div class="imp-flash mover"></div>
+            <div class="imp-rock mover"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <aside class="card" id="card">
+      <div id="cardLive">
+        <button type="button" class="photo-btn" id="photoBtn" hidden>
+          <img id="cardPhoto" class="photo" alt="" width="420" height="240">
+          <span id="figureSlot" class="figure" hidden></span>
+        </button>
+        <p class="credit" id="cardCredit"></p>
+        <div class="who">
+          <p class="emoji" id="cardEmoji"></p>
+          <h2 id="cardName"></h2>
+        </div>
+        <div class="facts">
+          <div><p class="k" id="k0"></p><p class="v" id="v0"></p></div>
+          <div><p class="k" id="k1"></p><p class="v" id="v1"></p></div>
+          <div><p class="k" id="k2"></p><p class="v" id="v2"></p></div>
+          <div><p class="k" id="missionK"></p><p class="v" id="missionV"></p></div>
+        </div>
+        <p class="fun" id="cardFun"></p>
+      </div>
+      <p class="hint">Haz clic en el cielo o elige uno en el menú.</p>
+      <p id="cardStatus" class="sr" aria-live="polite"></p>
+    </aside>
+  </main>
+  <dialog id="zoomDialog" class="zoom" aria-labelledby="zoomTitle">
+    <button type="button" class="ctrl" id="zoomClose">Cerrar</button>
+    <h2 id="zoomTitle"></h2>
+    <img id="zoomPhoto" class="zoom-photo" alt="" hidden>
+    <div id="zoomFigure" class="zoom-figure" hidden></div>
+    <p class="credit" id="zoomCredit"></p>
+  </dialog>
+  <noscript>
+    <p class="noscript">Activa JavaScript para ver el Sistema Solar.</p>
+  </noscript>
+  <script src="app.js"></script>
+  <script>if ("serviceWorker" in navigator) navigator.serviceWorker.register("../sw.js").catch(() => {});</script>
+</body>
+</html>
